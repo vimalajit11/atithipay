@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AtithiPay – Pay Like a Local. Explore Like a Guest.</title>
+<meta name="description" content="AtithiPay gives foreign visitors instant UPI payment access in India. Scan any QR code, pay like a local. No Indian bank account needed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--saffron:#FF6B00;--navy:#0A1628;--gold:#FFB347;--green:#138808;--white:#F8F9FA;--gray:#94A3B8;--dark:#0F172A;--card:rgba(255,255,255,0.04);--glass:rgba(255,255,255,0.06);--border:rgba(255,255,255,0.08)}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:#E2E8F0;overflow-x:hidden;line-height:1.7}
+h1,h2,h3,.logo-text{font-family:'Syne',sans-serif}
+a{color:inherit;text-decoration:none}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:100;padding:16px 0;transition:all .3s}
+nav.scrolled{background:rgba(10,22,40,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:800}
+.logo-icon{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--saffron),#FF8C38);color:#fff;font-weight:800;font-size:18px;font-family:'Syne',sans-serif}
+.logo-text span:first-child{color:var(--saffron)}
+.logo-text span:last-child{color:#fff}
+.nav-links{display:flex;gap:28px;align-items:center;font-size:14px}
+.nav-links a{color:var(--gray);transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav-cta{background:var(--saffron)!important;color:#fff!important;padding:10px 20px;border-radius:50px;font-weight:600;font-size:13px;transition:transform .2s,box-shadow .2s}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(255,107,0,.4)}
+.mobile-menu{display:none;background:none;border:none;color:#fff;font-size:24px;cursor:pointer}
+
+/* HERO */
+.hero{padding:160px 0 100px;position:relative;overflow:hidden;text-align:center}
+.hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(255,107,0,.12) 0%,transparent 70%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--glass);border:1px solid var(--border);border-radius:50px;padding:8px 20px;font-size:13px;color:var(--gray);margin-bottom:32px}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-size:clamp(36px,6vw,72px);line-height:1.1;margin-bottom:24px;background:linear-gradient(135deg,#fff 60%,var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:clamp(16px,2vw,20px);color:var(--gray);max-width:640px;margin:0 auto 40px;line-height:1.7}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:32px}
+.btn-primary{background:var(--saffron);color:#fff;padding:16px 36px;border-radius:50px;font-weight:700;font-size:16px;border:none;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,107,0,.4)}
+.btn-ghost{background:transparent;color:#fff;padding:16px 36px;border-radius:50px;font-weight:600;font-size:16px;border:1px solid rgba(255,255,255,.2);cursor:pointer;transition:all .2s}
+.btn-ghost:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.05)}
+.free-strip{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-bottom:48px;font-size:14px}
+.free-strip .no{color:#ef4444;opacity:.7}.free-strip .yes{color:#22c55e}
+
+/* PHONE MOCKUP */
+.phone-container{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.phone-mock{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:24px;padding:20px;width:220px;text-align:center}
+.phone-mock .amount{font-size:14px;color:var(--gray);margin-bottom:4px}
+.phone-mock .status{color:#22c55e;font-weight:700;font-size:16px;margin-bottom:4px}
+.phone-mock .tokens{color:var(--gold);font-size:12px;margin-top:8px}
+.phone-mock.scanner{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.phone-mock .scan-icon{font-size:40px;margin-bottom:8px}
+.phone-mock .scan-label{font-size:11px;color:var(--gray);letter-spacing:2px;text-transform:uppercase}
+
+/* TRUST BAR */
+.trust-bar{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 0;white-space:nowrap}
+.trust-track{display:inline-flex;gap:48px;animation:scroll 30s linear infinite}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.trust-track span{font-size:13px;color:var(--gray);display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
+
+/* SECTIONS */
+section{padding:100px 0}
+.section-label{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--saffron);margin-bottom:16px}
+.section-title{font-size:clamp(28px,4vw,44px);margin-bottom:16px;color:#fff}
+.section-sub{color:var(--gray);font-size:17px;max-width:560px;margin-bottom:48px}
+
+/* HOW IT WORKS */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
+.step{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:36px;position:relative;transition:transform .3s,border-color .3s}
+.step:hover{transform:translateY(-4px);border-color:rgba(255,107,0,.3)}
+.step-num{font-size:48px;font-weight:800;color:rgba(255,107,0,.15);font-family:'Syne',sans-serif;margin-bottom:12px}
+.step-icon{font-size:28px;margin-bottom:16px}
+.step h3{font-size:20px;margin-bottom:12px;color:#fff}
+.step p{color:var(--gray);font-size:14px;line-height:1.7}
+
+/* ATITHI DEVO BHAVA */
+.atithi{text-align:center;padding:80px 0;background:linear-gradient(180deg,rgba(255,107,0,.06) 0%,transparent 100%);border-top:1px solid rgba(255,107,0,.1);border-bottom:1px solid rgba(255,107,0,.1)}
+.atithi .diya{font-size:36px;margin-bottom:20px}
+.atithi .sanskrit{font-size:clamp(28px,5vw,48px);color:var(--gold);margin-bottom:8px;font-weight:700}
+.atithi .transliteration{font-size:14px;letter-spacing:4px;text-transform:uppercase;color:var(--gray);margin-bottom:8px}
+.atithi .translation{font-size:20px;color:#fff;font-style:italic;margin-bottom:24px}
+.atithi .body{max-width:640px;margin:0 auto;color:var(--gray);font-size:16px;line-height:1.8}
+
+/* CASHBACK */
+.cashback-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:40px}
+.slab{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px 16px;text-align:center;transition:transform .3s,border-color .3s}
+.slab:hover{transform:translateY(-4px);border-color:var(--saffron)}
+.slab:nth-child(3){border-color:var(--saffron);position:relative}
+.slab:nth-child(3)::after{content:'POPULAR';position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--saffron);color:#fff;font-size:10px;font-weight:700;padding:3px 12px;border-radius:20px;letter-spacing:1px}
+.slab .label{font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:1px}
+.slab .value{font-size:24px;font-weight:700;color:#fff;margin:8px 0}
+.slab .arrow{color:var(--saffron);font-size:18px;margin:4px 0}
+.slab .cb-value{font-size:22px;font-weight:700;color:#22c55e}
+.slab .pct{font-size:12px;color:var(--gold);margin-top:4px}
+.cb-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:40px}
+.cb-feat{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--gray)}
+.cb-feat span:first-child{font-size:20px;flex-shrink:0}
+.cb-strip{text-align:center;padding:24px;background:rgba(255,107,0,.06);border-radius:16px;margin-bottom:16px}
+.cb-strip p{color:var(--gray);font-size:16px}
+.cb-strip em{color:var(--saffron)}
+
+/* TOKENS */
+.tokens-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-bottom:40px}
+.token-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;transition:transform .3s,border-color .3s}
+.token-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.token-card .icon{font-size:28px;margin-bottom:12px}
+.token-card .type{font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px}
+.token-card h3{font-size:17px;color:#fff;margin-bottom:8px}
+.token-card p{font-size:13px;color:var(--gray);line-height:1.6}
+.tier-bar{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center}
+.tier-bar h3{font-size:16px;color:#fff;margin-bottom:16px}
+.tier-track{display:flex;justify-content:space-between;align-items:center;max-width:400px;margin:0 auto 12px;position:relative}
+.tier-track::before{content:'';position:absolute;top:50%;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--gold),var(--saffron));border-radius:2px;transform:translateY(-50%);z-index:0}
+.tier-item{position:relative;z-index:1;background:var(--navy);padding:4px 16px;border-radius:20px;border:1px solid var(--border);font-size:14px}
+.tier-note{font-size:12px;color:var(--gray)}
+
+/* WHERE IT WORKS */
+.where-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.where-item{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 12px;text-align:center;font-size:13px;color:var(--gray);transition:transform .3s}
+.where-item:hover{transform:translateY(-3px)}
+.where-item .wi-icon{font-size:24px;margin-bottom:8px;display:block}
+
+/* PARTNER */
+.partner-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.partner-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:36px}
+.partner-card .pi{font-size:28px;margin-bottom:16px}
+.partner-card h3{font-size:20px;color:#fff;margin-bottom:12px}
+.partner-card p{font-size:14px;color:var(--gray);line-height:1.7;margin-bottom:20px}
+.partner-card a{color:var(--saffron);font-weight:600;font-size:14px}
+
+/* TESTIMONIALS */
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.testimonial{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px}
+.testimonial .t-icon{font-size:28px;margin-bottom:16px}
+.testimonial .stars{color:var(--gold);font-size:14px;margin-bottom:16px}
+.testimonial blockquote{font-size:15px;color:#cbd5e1;line-height:1.7;margin-bottom:20px;font-style:italic}
+.testimonial .author{font-weight:700;color:#fff;font-size:14px}
+.testimonial .role{font-size:12px;color:var(--gray)}
+
+/* GLOBAL EXPANSION */
+.global-countries{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.country-pill{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 20px;text-align:center;min-width:100px}
+.country-pill .flag{font-size:24px;display:block;margin-bottom:6px}
+.country-pill .soon{font-size:9px;color:var(--saffron);text-transform:uppercase;letter-spacing:2px;font-weight:700}
+.country-pill .name{font-size:12px;color:var(--gray)}
+
+/* AI FEATURES */
+.ai-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-bottom:40px}
+.ai-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px;transition:transform .3s}
+.ai-card:hover{transform:translateY(-4px)}
+.ai-card .ai-icon{font-size:28px;margin-bottom:12px}
+.ai-card .ai-label{font-size:11px;color:var(--saffron);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px}
+.ai-card h3{font-size:18px;color:#fff;margin-bottom:10px}
+.ai-card p{font-size:14px;color:var(--gray);line-height:1.7}
+.free-banner{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.free-item{text-align:center;padding:24px;background:rgba(255,107,0,.04);border-radius:16px;border:1px solid rgba(255,107,0,.1)}
+.free-item .fi-icon{font-size:24px;margin-bottom:8px}
+.free-item h4{font-size:15px;color:#fff;margin-bottom:6px}
+.free-item p{font-size:13px;color:var(--gray)}
+
+/* WAITLIST */
+.waitlist{background:linear-gradient(180deg,transparent,rgba(255,107,0,.06));padding:100px 0}
+.waitlist-inner{max-width:560px;margin:0 auto;text-align:center}
+.waitlist-count{font-size:14px;color:var(--gold);margin-bottom:32px}
+.waitlist-count strong{font-size:20px;color:#fff}
+.wl-form{display:flex;flex-direction:column;gap:14px;text-align:left}
+.wl-form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wl-form input,.wl-form select{background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:12px;padding:14px 16px;color:#fff;font-size:14px;font-family:'DM Sans',sans-serif;transition:border-color .2s}
+.wl-form input:focus,.wl-form select:focus{outline:none;border-color:var(--saffron)}
+.wl-form select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2394A3B8' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+.wl-form select option{background:var(--navy);color:#fff}
+.waitlist-submit{background:var(--saffron);color:#fff;padding:16px;border-radius:12px;font-size:16px;font-weight:700;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.waitlist-submit:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(255,107,0,.4)}
+.wl-note{font-size:12px;color:var(--gray);margin-top:12px}
+#wSuccess{display:none;text-align:center;padding:40px}
+#wSuccess h3{font-size:24px;color:#fff;margin:16px 0 12px}
+#wSuccess p{color:var(--gray);font-size:15px}
+
+/* CTA SECTION */
+.download-section{text-align:center;padding:100px 0;background:linear-gradient(180deg,rgba(255,107,0,.08),transparent)}
+.download-section h2{font-size:clamp(28px,4vw,40px);color:#fff;margin-bottom:12px}
+.download-section p{color:var(--gray);margin-bottom:32px}
+.store-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.store-btn{background:rgba(255,255,255,.08);border:1px solid var(--border);border-radius:14px;padding:14px 28px;display:flex;align-items:center;gap:12px;transition:all .2s}
+.store-btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2)}
+.store-btn .store-icon{font-size:24px}
+.store-btn .store-text{text-align:left;font-size:10px;color:var(--gray);line-height:1.3}
+.store-btn .store-text strong{font-size:16px;color:#fff;display:block}
+
+/* FOOTER */
+footer{padding:60px 0 30px;border-top:1px solid var(--border)}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand .logo{margin-bottom:12px}
+.footer-brand p{font-size:13px;color:var(--gray);line-height:1.7;max-width:280px}
+.footer-col h4{font-size:13px;color:#fff;margin-bottom:16px;text-transform:uppercase;letter-spacing:2px}
+.footer-col a{display:block;font-size:13px;color:var(--gray);margin-bottom:10px;transition:color .2s}
+.footer-col a:hover{color:var(--saffron)}
+.footer-legal{text-align:center;padding-top:24px;border-top:1px solid var(--border);font-size:11px;color:var(--gray);line-height:1.8}
+.footer-social{display:flex;gap:16px;margin-top:16px}
+.footer-social a{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s}
+.footer-social a:hover{border-color:var(--saffron);color:var(--saffron)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .mobile-menu{display:block}
+  .hero{padding:120px 0 60px}
+  .partner-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .free-banner{grid-template-columns:1fr}
+  .wl-form .row{grid-template-columns:1fr}
+  .phone-container{flex-direction:column;align-items:center}
+}
+
+/* REVEAL ANIMATION */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+<div class="container">
+  <a href="#" class="logo">
+    <div class="logo-icon">अ</div>
+    <div class="logo-text"><span>Atithi</span><span>Pay</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="#how">How It Works</a>
+    <a href="#tokens">Rewards</a>
+    <a href="#partner">Partners</a>
+    <a href="#cashback">Cashback</a>
+    <a href="#ai">AI Features</a>
+    <a href="#waitlist" class="nav-cta">Join Waitlist</a>
+  </div>
+  <button class="mobile-menu" onclick="document.querySelector('.nav-links').style.display=document.querySelector('.nav-links').style.display==='flex'?'none':'flex'">☰</button>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="container">
+  <div class="hero-badge"><span class="dot"></span> Now live across 40+ countries · RBI-compliant</div>
+  <h1>Pay Like a Local.<br>Explore Like a Guest.</h1>
+  <p>India runs on QR codes. Now so can you. AtithiPay gives foreign visitors instant UPI payment access — no Indian bank account needed.</p>
+  <div class="hero-btns">
+    <a href="#waitlist" class="btn-primary">✉ Join the Waitlist</a>
+    <a href="#how" class="btn-ghost">Learn How It Works</a>
+  </div>
+  <div class="free-strip">
+    <span class="no">❌ Others charge ₹1,999 just to get started</span>
+    <span class="yes">✅ AtithiPay onboarding is completely free — always</span>
+  </div>
+  <div class="phone-container">
+    <div class="phone-mock">
+      <div class="amount">₹ 320 · Chai stall, Connaught Place</div>
+      <div class="status">Payment Successful ✓</div>
+      <div class="tokens">🏅 +50 AtithiTokens earned!</div>
+    </div>
+    <div class="phone-mock scanner">
+      <div class="scan-icon">⊞</div>
+      <div class="scan-label">Scan to Pay</div>
+      <div style="margin-top:12px;font-size:22px;font-weight:700;color:#22c55e">✓</div>
+      <div style="font-size:18px;font-weight:700;color:#fff;margin-top:4px">₹ 840.00</div>
+      <div style="font-size:10px;color:var(--gray);margin-top:4px">PAYMENT COMPLETE · UPI</div>
+    </div>
+    <div class="phone-mock">
+      <div style="font-size:12px;color:var(--gray)">AtithiTokens Balance</div>
+      <div style="font-size:28px;font-weight:700;color:var(--gold);margin-top:8px">1,240 🏅</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+<div class="trust-track">
+  <span>💚 10% instant cashback on every slab</span>
+  <span>🎉 Zero joining fees — free forever</span>
+  <span>✦ Trusted by visitors from 40+ countries 🇺🇸 🇬🇧 🇦🇺 🇸🇬 🇦🇪 🇨🇦 🇩🇪 🇫🇷 🇯🇵 🇳🇿</span>
+  <span>✦ Built on India's UPI infrastructure</span>
+  <span>✦ RBI-compliant PPI Wallet</span>
+  <span>✦ Instant onboarding at major airports</span>
+  <span>✦ Digital passport KYC · Under 3 minutes</span>
+  <span>💚 10% instant cashback on every slab</span>
+  <span>🎉 Zero joining fees — free forever</span>
+  <span>✦ Trusted by visitors from 40+ countries 🇺🇸 🇬🇧 🇦🇺 🇸🇬 🇦🇪 🇨🇦 🇩🇪 🇫🇷 🇯🇵 🇳🇿</span>
+  <span>✦ Built on India's UPI infrastructure</span>
+  <span>✦ RBI-compliant PPI Wallet</span>
+  <span>✦ Instant onboarding at major airports</span>
+  <span>✦ Digital passport KYC · Under 3 minutes</span>
+</div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+<div class="container">
+  <div class="section-label reveal">How It Works</div>
+  <h2 class="section-title reveal">Up and running in 3 minutes</h2>
+  <p class="section-sub reveal">From landing to paying — before your cab reaches the hotel.</p>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <div class="step-icon">🛬</div>
+      <h3>Land & Scan</h3>
+      <p>Arrive in India. Open AtithiPay. Scan your passport for instant digital KYC. No paperwork, no queues, no Indian phone number needed.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <div class="step-icon">💳</div>
+      <h3>Load & Pay</h3>
+      <p>Add money via your foreign debit or credit card. Then scan any QR code in India — street food, cab rides, luxury hotels, everything.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <div class="step-icon">🏅</div>
+      <h3>Earn & Unlock</h3>
+      <p>Every payment earns AtithiTokens. Unlock exclusive deals with partner brands and experiences as you explore India.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ATITHI DEVO BHAVA -->
+<div class="atithi reveal">
+<div class="container">
+  <div class="diya">🪔</div>
+  <div class="sanskrit">अतिथि देवो भव</div>
+  <div class="transliteration">Atithi Devo Bhava</div>
+  <div class="translation">"The Guest is God"</div>
+  <div class="body">For thousands of years, India has welcomed every visitor as a divine guest. AtithiPay is built on that same belief — that every foreign visitor deserves to experience India without barriers, friction, or confusion.<br><br><em>You are our Atithi. We've got you covered.</em></div>
+</div>
+</div>
+
+<!-- CASHBACK -->
+<section id="cashback">
+<div class="container">
+  <div style="text-align:center;margin-bottom:12px"><span style="background:var(--saffron);color:#fff;font-size:11px;font-weight:700;padding:6px 16px;border-radius:20px;letter-spacing:1px">LIMITED LAUNCH OFFER · FIRST 10,000 USERS ONLY</span></div>
+  <div class="section-label reveal" style="text-align:center">Instant Cashback</div>
+  <h2 class="section-title reveal" style="text-align:center">Spend More, Get Real Money Back</h2>
+  <p class="section-sub reveal" style="text-align:center;margin-left:auto;margin-right:auto">Every time you cross a spending slab within 24 hours, we add instant cashback straight back into your AtithiPay wallet. No points. No vouchers. Real rupees.</p>
+  <div class="cashback-grid reveal">
+    <div class="slab"><div class="label">Spend</div><div class="value">₹1,000</div><div class="arrow">↓</div><div class="label">Cashback</div><div class="cb-value">₹100</div><div class="pct">10% back</div></div>
+    <div class="slab"><div class="label">Spend</div><div class="value">₹2,000</div><div class="arrow">↓</div><div class="label">Cashback</div><div class="cb-value">₹200</div><div class="pct">10% back</div></div>
+    <div class="slab"><div class="label">Spend</div><div class="value">₹3,000</div><div class="arrow">↓</div><div class="label">Cashback</div><div class="cb-value">₹300</div><div class="pct">10% back</div></div>
+    <div class="slab"><div class="label">Spend</div><div class="value">₹4,000</div><div class="arrow">↓</div><div class="label">Cashback</div><div class="cb-value">₹400</div><div class="pct">10% back</div></div>
+    <div class="slab"><div class="label">Spend</div><div class="value">₹5,000</div><div class="arrow">↓</div><div class="label">Cashback</div><div class="cb-value">₹500</div><div class="pct">10% back</div></div>
+  </div>
+  <div class="cb-features reveal">
+    <div class="cb-feat"><span>⚡</span><div><strong style="color:#fff">Instant credit</strong><br>Cashback lands in your wallet the moment you cross the slab — no waiting.</div></div>
+    <div class="cb-feat"><span>🕐</span><div><strong style="color:#fff">24-hour window</strong><br>Each slab resets every 24 hours — so there's a reason to use AtithiPay every day.</div></div>
+    <div class="cb-feat"><span>💵</span><div><strong style="color:#fff">Real wallet money</strong><br>Not points, not vouchers. Actual spendable rupees added to your balance.</div></div>
+    <div class="cb-feat"><span>🎯</span><div><strong style="color:#fff">Any merchant</strong><br>Spend at any QR-enabled merchant in India — street food to luxury hotels.</div></div>
+  </div>
+  <div class="cb-strip reveal"><p>Others charge you ₹1,999 to start. <em>We pay you to spend.</em></p></div>
+  <div style="text-align:center"><a href="#waitlist" class="btn-primary">🎉 Claim Your Cashback — Join Waitlist</a></div>
+</div>
+</section>
+
+<!-- TOKENS -->
+<section id="tokens">
+<div class="container">
+  <div class="section-label reveal">AtithiTokens</div>
+  <h2 class="section-title reveal">Every Rupee Earns You More</h2>
+  <p class="section-sub reveal">Spend anywhere, unlock exclusive experiences.</p>
+  <div class="tokens-grid reveal">
+    <div class="token-card"><div class="icon">✈️</div><div class="type">Arrival Token</div><h3>Airport Lounge Access</h3><p>Unlocked the moment you complete your first payment.</p></div>
+    <div class="token-card"><div class="icon">🏨</div><div class="type">Stay Token</div><h3>Hotel Room Upgrade</h3><p>Spend ₹5,000+ to unlock complimentary upgrades at partner hotels.</p></div>
+    <div class="token-card"><div class="icon">🍛</div><div class="type">Taste Token</div><h3>20% Off at 500+ Restaurants</h3><p>From Michelin-starred to the best street food.</p></div>
+    <div class="token-card"><div class="icon">🚖</div><div class="type">Move Token</div><h3>Free Cab Rides</h3><p>Partner credits with Ola and Uber India.</p></div>
+    <div class="token-card"><div class="icon">🏏</div><div class="type">IPL Token</div><h3>Exclusive Fan Experiences</h3><p>Meet-and-greet access and hospitality boxes during IPL season.</p></div>
+    <div class="token-card"><div class="icon">🗺️</div><div class="type">Explorer Token</div><h3>Curated Tour Packages</h3><p>Taj Mahal to Kerala backwaters with top operators.</p></div>
+  </div>
+  <div class="tier-bar reveal">
+    <h3>Your Journey Tier</h3>
+    <div class="tier-track">
+      <div class="tier-item">🌱 Explorer</div>
+      <div class="tier-item">🧳 Traveller</div>
+      <div class="tier-item">👑 VIP Guest</div>
+    </div>
+    <div class="tier-note">Spend ₹15,000+ to reach Traveller · ₹50,000+ for VIP Guest status</div>
+  </div>
+</div>
+</section>
+
+<!-- WHERE IT WORKS -->
+<section id="where">
+<div class="container">
+  <div class="section-label reveal">Coverage</div>
+  <h2 class="section-title reveal">Accepted Everywhere in India</h2>
+  <p class="section-sub reveal">If it has a QR code, AtithiPay works. That's literally everywhere.</p>
+  <div class="where-grid reveal">
+    <div class="where-item"><span class="wi-icon">🍜</span>Street Food</div>
+    <div class="where-item"><span class="wi-icon">🏨</span>Luxury Hotels</div>
+    <div class="where-item"><span class="wi-icon">🛺</span>Auto Rickshaws</div>
+    <div class="where-item"><span class="wi-icon">🛍️</span>Shopping Malls</div>
+    <div class="where-item"><span class="wi-icon">🗺️</span>Tour Packages</div>
+    <div class="where-item"><span class="wi-icon">✈️</span>Airports</div>
+    <div class="where-item"><span class="wi-icon">🍻</span>Pubs & Bars</div>
+    <div class="where-item"><span class="wi-icon">💊</span>Pharmacies</div>
+    <div class="where-item"><span class="wi-icon">🏛️</span>Monuments</div>
+    <div class="where-item"><span class="wi-icon">🚕</span>Cab Services</div>
+    <div class="where-item"><span class="wi-icon">☕</span>Cafés</div>
+    <div class="where-item"><span class="wi-icon">🏥</span>Clinics</div>
+  </div>
+</div>
+</section>
+
+<!-- PARTNER -->
+<section id="partner">
+<div class="container">
+  <div class="section-label reveal">For Businesses</div>
+  <h2 class="section-title reveal">Reach Every Foreign Visitor the Moment They Land</h2>
+  <p class="section-sub reveal">High-intent, high-spending tourists — at exactly the right moment.</p>
+  <div class="partner-grid reveal">
+    <div class="partner-card">
+      <div class="pi">📣</div>
+      <h3>For Brands & Merchants</h3>
+      <p>Advertise directly to high-spending foreign tourists through our in-app AtithiToken ecosystem. Your offer appears when visitors are actively spending — not scrolling a feed.</p>
+      <a href="#waitlist">Become a Partner →</a>
+    </div>
+    <div class="partner-card">
+      <div class="pi">🏨</div>
+      <h3>For Hotels, Airports & Tour Operators</h3>
+      <p>White-label our onboarding kiosk and offer seamless UPI payments to your international guests from check-in. Zero integration lift for your team.</p>
+      <a href="#waitlist">Get Whitelabel Kit →</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+<div class="container">
+  <div class="section-label reveal">Social Proof</div>
+  <h2 class="section-title reveal">As Seen By the World</h2>
+  <div class="testimonials reveal" style="margin-top:32px">
+    <div class="testimonial">
+      <div class="t-icon">🏏</div>
+      <div class="stars">★★★★★</div>
+      <blockquote>"Playing in the IPL every year, I used to always struggle with cash in India. AtithiPay changed everything — I scan, pay, done. Brilliant."</blockquote>
+      <div class="author">Ben Mitchell</div>
+      <div class="role">International Cricketer · IPL Player</div>
+    </div>
+    <div class="testimonial">
+      <div class="t-icon">🎬</div>
+      <div class="stars">★★★★★</div>
+      <blockquote>"I've made 12 India travel videos and the #1 question is always about payments. AtithiPay is the answer I've been waiting to give my audience."</blockquote>
+      <div class="author">Jamie Travels</div>
+      <div class="role">Travel Creator · 2.8M subscribers</div>
+    </div>
+    <div class="testimonial">
+      <div class="t-icon">💼</div>
+      <div class="stars">★★★★★</div>
+      <blockquote>"I visited Mumbai for a conference and AtithiPay was the most useful app I had. Set up at the airport, paid everywhere — even the vada pav stall outside."</blockquote>
+      <div class="author">Sarah K.</div>
+      <div class="role">Business Traveller · London, UK</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- GLOBAL EXPANSION -->
+<section style="text-align:center">
+<div class="container">
+  <div class="section-label reveal">Coming Soon</div>
+  <h2 class="section-title reveal" style="text-align:center">Use AtithiPay in Reverse</h2>
+  <p class="section-sub reveal" style="text-align:center;margin-left:auto;margin-right:auto">Indian travelers abroad will soon be able to scan and pay internationally as UPI goes global.</p>
+  <div class="global-countries reveal">
+    <div class="country-pill"><span class="flag">🇮🇳</span><span class="name">India</span><span style="color:var(--saffron);font-size:20px">→</span></div>
+    <div class="country-pill"><span class="flag">🇸🇬</span><span class="soon">SOON</span><span class="name">Singapore</span></div>
+    <div class="country-pill"><span class="flag">🇦🇪</span><span class="soon">SOON</span><span class="name">UAE</span></div>
+    <div class="country-pill"><span class="flag">🇬🇧</span><span class="soon">SOON</span><span class="name">UK</span></div>
+    <div class="country-pill"><span class="flag">🇦🇺</span><span class="soon">SOON</span><span class="name">Australia</span></div>
+    <div class="country-pill"><span class="flag">🇯🇵</span><span class="soon">SOON</span><span class="name">Japan</span></div>
+    <div class="country-pill"><span class="flag">🇫🇷</span><span class="soon">SOON</span><span class="name">France</span></div>
+  </div>
+</div>
+</section>
+
+<!-- AI FEATURES -->
+<section id="ai">
+<div class="container">
+  <div class="section-label reveal">Powered by AI</div>
+  <h2 class="section-title reveal">India's Smartest Visitor Payments App</h2>
+  <p class="section-sub reveal">AtithiPay isn't just a wallet — it's an AI-powered India companion that learns how you travel and works for you at every step.</p>
+  <div class="ai-grid reveal">
+    <div class="ai-card"><div class="ai-icon">🧭</div><div class="ai-label">Smart Concierge</div><h3>Personalised Spend Guide</h3><p>AI tracks your spending and proactively surfaces the right rewards at the right moment — "You're ₹800 away from your Taste Token. Here are 3 restaurants nearby."</p></div>
+    <div class="ai-card"><div class="ai-icon">💱</div><div class="ai-label">FX Intelligence</div><h3>Best Rate Alerts</h3><p>AI monitors live exchange rates and notifies you when it's optimal to top up — so your money goes further every single time.</p></div>
+    <div class="ai-card"><div class="ai-icon">🛡️</div><div class="ai-label">Fraud Protection</div><h3>Smart QR Verification</h3><p>Before every payment, AI cross-checks the merchant QR against a live verified database. Suspicious codes are flagged instantly — keeping you safe from scams.</p></div>
+    <div class="ai-card"><div class="ai-icon">📊</div><div class="ai-label">Trip Planning</div><h3>AI Budget Companion</h3><p>Input your trip duration and style — AI generates a personalised daily spend plan by category and tracks actual vs planned spend in real time.</p></div>
+    <div class="ai-card"><div class="ai-icon">🌐</div><div class="ai-label">Language AI</div><h3>Multilingual by Default</h3><p>The app detects your language and switches automatically — French, Japanese, German, Arabic and more. India speaks your language with AtithiPay.</p></div>
+    <div class="ai-card"><div class="ai-icon">📈</div><div class="ai-label">For Partners</div><h3>Merchant Intelligence Dashboard</h3><p>AI-generated insights for partner businesses — peak visitor hours, average spend, nationality breakdown. Data that helps you serve international guests better.</p></div>
+  </div>
+  <div class="free-banner reveal">
+    <div class="free-item"><div class="fi-icon">🎉</div><h4>Free to Join</h4><p>Zero joining fees. Zero hidden charges. The only cost is what you spend.</p></div>
+    <div class="free-item"><div class="fi-icon">💸</div><h4>We earn when you spend</h4><p>Tiny FX margins and merchant commissions — not charged to you. Ever.</p></div>
+    <div class="free-item"><div class="fi-icon">🤝</div><h4>Atithi Devo Bhava</h4><p>You are our guest. AtithiPay exists to serve you — not to charge you at the door.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- WAITLIST -->
+<section class="waitlist" id="waitlist">
+<div class="container">
+  <div class="waitlist-inner">
+    <div class="section-label reveal">Early Access</div>
+    <h2 class="section-title reveal">Be First to Pay Like a Local.</h2>
+    <p class="section-sub reveal" style="margin-left:auto;margin-right:auto;text-align:center">Join the waitlist today. Early members get priority access, bonus AtithiTokens on launch, and exclusive founding member perks.</p>
+    <div class="waitlist-count reveal"><strong>2,847</strong> people already on the waitlist</div>
+    <form id="wForm" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="2c1acfa5-db45-4bb0-b579-e84c2c8ab98a">
+      <input type="hidden" name="subject" value="New AtithiPay Waitlist Signup">
+      <input type="hidden" name="from_name" value="AtithiPay Waitlist">
+      <div class="wl-form">
+        <div class="row">
+          <input type="text" name="first_name" placeholder="First Name" required>
+          <input type="text" name="last_name" placeholder="Last Name" required>
+        </div>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <div class="row">
+          <select name="country" required>
+            <option value="">Select country</option>
+            <option>United Kingdom 🇬🇧</option><option>United States 🇺🇸</option>
+            <option>Australia 🇦🇺</option><option>Singapore 🇸🇬</option>
+            <option>UAE 🇦🇪</option><option>Canada 🇨🇦</option>
+            <option>Germany 🇩🇪</option><option>France 🇫🇷</option>
+            <option>Japan 🇯🇵</option><option>New Zealand 🇳🇿</option>
+            <option>Other</option>
+          </select>
+          <select name="role" required>
+            <option value="">I am a...</option>
+            <option>Traveller visiting India soon</option>
+            <option>Frequent India visitor / Expat</option>
+            <option>IPL / Cricket fan</option>
+            <option>Travel content creator / Influencer</option>
+            <option>Hotel / Hospitality business</option>
+            <option>Brand / Merchant partner</option>
+            <option>Investor</option>
+            <option>Just curious!</option>
+          </select>
+        </div>
+        <button type="submit" class="waitlist-submit">✉ Join the Waitlist — It's Free</button>
+      </div>
+      <div class="wl-note">No spam. No credit card. Just early access to the future of payments in India.</div>
+    </form>
+    <div id="wSuccess">
+      <div style="font-size:48px">🎉</div>
+      <h3>You're on the list!</h3>
+      <p>We'll be in touch soon with your early access details and founding member perks.<br><br><em>अतिथि देवो भव — Welcome to AtithiPay.</em></p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- DOWNLOAD -->
+<section class="download-section">
+<div class="container">
+  <h2>Your India trip starts here.</h2>
+  <p>Set up in under 3 minutes. Pay everywhere. Earn rewards as you go.</p>
+  <div class="store-btns">
+    <a href="#" class="store-btn"><span class="store-icon">🍎</span><div class="store-text">DOWNLOAD ON THE<strong>App Store</strong></div></a>
+    <a href="#" class="store-btn"><span class="store-icon">▶️</span><div class="store-text">GET IT ON<strong>Google Play</strong></div></a>
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-icon">अ</div>
+        <div class="logo-text"><span>Atithi</span><span>Pay</span></div>
+      </div>
+      <p>Pay Like a Local.<br>Explore Like a Guest.</p>
+      <div class="footer-social">
+        <a href="#">📸</a><a href="#">𝕏</a><a href="#">▶</a><a href="#">in</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <a href="#how">How It Works</a>
+      <a href="#tokens">AtithiTokens</a>
+      <a href="#where">Coverage</a>
+      <a href="#waitlist">Join Waitlist</a>
+    </div>
+    <div class="footer-col">
+      <h4>Business</h4>
+      <a href="#partner">Become a Partner</a>
+      <a href="#">Whitelabel</a>
+      <a href="#">Advertise</a>
+      <a href="#">API Access</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About</a>
+      <a href="#">Blog</a>
+      <a href="#">Careers</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+  <div class="footer-legal">
+    AtithiPay is a Prepaid Payment Instrument (PPI) wallet service operating under Reserve Bank of India guidelines. FEMA compliant. Issued in partnership with RBI-authorized entities. Max wallet balance ₹2,00,000.<br>
+    contact@atithipay.com · atithipay.com
+  </div>
+</div>
+</footer>
+
+<script>
+// Navbar scroll effect
+window.addEventListener('scroll',()=>{document.querySelector('nav').classList.toggle('scrolled',window.scrollY>50)});
+
+// Reveal on scroll
+const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Waitlist form — AJAX submission
+document.getElementById('wForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const btn=this.querySelector('.waitlist-submit');
+  btn.textContent='Submitting...';
+  btn.disabled=true;
+  fetch(this.action,{method:'POST',body:new FormData(this),headers:{'Accept':'application/json'}})
+  .then(res=>res.json())
+  .then(()=>{
+    document.getElementById('wForm').style.display='none';
+    document.getElementById('wSuccess').style.display='block';
+  })
+  .catch(()=>{
+    btn.textContent='✉ Join the Waitlist — It\'s Free';
+    btn.disabled=false;
+    alert('Something went wrong. Please try again.');
+  });
+});
+</script>
+</body>
+</html>
