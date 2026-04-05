@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>AtithiPay – Pay Like a Local. Explore Like a Guest.</title>
 <meta name="description" content="AtithiPay gives foreign visitors instant UPI payment access in India. Scan any QR code, pay like a local. No Indian bank account needed.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FF6B00'/%3E%3Cg transform='translate(50,18)'%3E%3Cpath d='M-20 65 L-6 12 C-4 6-1 2 0 1 C1 0 2 0 3 1L5 6' fill='none' stroke='white' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M20 65 L6 12 C4 6 1 2 0 1 C-1 0-2 0-3 1L-5 6' fill='none' stroke='white' stroke-width='5.5' stroke-linecap='round' opacity='.85'/%3E%3Ccircle cx='0' cy='1' r='4' fill='white'/%3E%3Cline x1='-4' y1='5' x2='-4' y2='15' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='0' y1='3' x2='0' y2='13' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='4' y1='5' x2='4' y2='15' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3Ctext x='0' y='50' text-anchor='middle' fill='white' font-family='Arial' font-size='22' font-weight='600'%3E₹%3C/text%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <style>
@@ -20,7 +21,9 @@ nav{position:fixed;top:0;width:100%;z-index:100;padding:16px 0;transition:all .3
 nav.scrolled{background:rgba(10,22,40,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
 nav .container{display:flex;align-items:center;justify-content:space-between}
 .logo{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:800}
-.logo-icon{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--saffron),#FF8C38);color:#fff;font-weight:800;font-size:18px;font-family:'Syne',sans-serif}
+.logo-icon{display:flex;align-items:center;justify-content:center;width:40px;height:40px;flex-shrink:0}
+.logo-icon svg{width:100%;height:100%}
+.footer-brand .logo-icon{width:44px;height:44px}
 .logo-text span:first-child{color:var(--saffron)}
 .logo-text span:last-child{color:#fff}
 .nav-links{display:flex;gap:28px;align-items:center;font-size:14px}
@@ -227,7 +230,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border)}
 <nav>
 <div class="container">
   <a href="#" class="logo">
-    <div class="logo-icon">अ</div>
+    <div class="logo-icon"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="22" fill="#FF6B00"/><g transform="translate(50,18)"><path d="M-20 65 L-6 12 C-4 6 -1 2 0 1 C1 0 2 0 3 1 L5 6" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 65 L6 12 C4 6 1 2 0 1 C-1 0 -2 0 -3 1 L-5 6" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><circle cx="0" cy="1" r="4" fill="#fff" opacity=".95"/><line x1="-4" y1="5" x2="-4" y2="15" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/><line x1="0" y1="3" x2="0" y2="13" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/><line x1="4" y1="5" x2="4" y2="15" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/><text x="0" y="50" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="22" font-weight="600">₹</text></g></svg></div>
     <div class="logo-text"><span>Atithi</span><span>Pay</span></div>
   </a>
   <div class="nav-links">
@@ -576,7 +579,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--border)}
   <div class="footer-top">
     <div class="footer-brand">
       <div class="logo">
-        <div class="logo-icon">अ</div>
+        <div class="logo-icon"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="22" fill="#FF6B00"/><g transform="translate(50,18)"><path d="M-20 65 L-6 12 C-4 6 -1 2 0 1 C1 0 2 0 3 1 L5 6" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 65 L6 12 C4 6 1 2 0 1 C-1 0 -2 0 -3 1 L-5 6" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><circle cx="0" cy="1" r="4" fill="#fff" opacity=".95"/><line x1="-4" y1="5" x2="-4" y2="15" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/><line x1="0" y1="3" x2="0" y2="13" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/><line x1="4" y1="5" x2="4" y2="15" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/><text x="0" y="50" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="22" font-weight="600">₹</text></g></svg></div>
         <div class="logo-text"><span>Atithi</span><span>Pay</span></div>
       </div>
       <p>Pay Like a Local.<br>Explore Like a Guest.</p>
